@@ -26,7 +26,7 @@ jobs:
           android {
               namespace 'id.claraa.panel'
               compileSdk 34
-              defaultConfig { applicationId 'id.claraa.panel'; minSdk 24; targetSdk 34; versionCode 2; versionName '1.1' }
+              defaultConfig { applicationId 'id.claraa.panel'; minSdk 24; targetSdk 34; versionCode 3; versionName '1.2' }
           }
           E
           cat > app/src/main/AndroidManifest.xml <<'E'
@@ -75,7 +75,7 @@ jobs:
                           return true;
                       }
                       @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
-                          if (r.isForMainFrame()) v.loadData("<body style='background:#180e28;color:#fff;font:18px sans-serif;text-align:center;padding-top:35%'>Bot belum menyala.<br>Jalankan di Termux dulu.<br><br><a style='color:#f0abfc' href='" + ALAMAT + "'>Coba lagi</a></body>", "text/html", "utf-8");
+                          if (r.isForMainFrame() && r.getUrl().getPort() == 3000) v.loadUrl("http://localhost:3001/"); else if (r.isForMainFrame()) v.loadData("<body style='background:#180e28;color:#fff;font:18px sans-serif;text-align:center;padding-top:35%'>Bot belum menyala.<br>Jalankan di Termux dulu.<br><br><a style='color:#f0abfc' href='" + ALAMAT + "'>Coba lagi</a><br><br><a style='color:#f0abfc' href='http://localhost:3001/'>Buka Terminal</a></body>", "text/html", "utf-8");
                       }
                   });
                   web.setWebChromeClient(new WebChromeClient() {
